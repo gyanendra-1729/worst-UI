@@ -29,3 +29,4 @@ Spotifail™ — a satirical "worst UI" authentication and music player web app 
 
 - Backend: `npm start`, `npm run dev`, `npm test`
 - Frontend: `npm run dev`, `npm run build`, `npm run lint`, `npm run preview`
+# worst-UI
