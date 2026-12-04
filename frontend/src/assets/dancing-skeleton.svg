@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <!-- Disco glow aura -->
+  <ellipse cx="60" cy="140" rx="34" ry="7" fill="rgba(255,0,255,0.45)" />
+  <!-- Headphones band -->
+  <path d="M36 30 C36 10, 84 10, 84 30" fill="none" stroke="#00ff00" stroke-width="5" stroke-linecap="round"/>
+  <rect x="30" y="25" width="9" height="16" rx="4" fill="#ff00ff" stroke="#000000" stroke-width="2"/>
+  <rect x="81" y="25" width="9" height="16" rx="4" fill="#ff00ff" stroke="#000000" stroke-width="2"/>
+  <!-- Skull -->
+  <circle cx="60" cy="32" r="18" fill="#f7f7e8" stroke="#000000" stroke-width="3"/>
+  <rect x="49" y="42" width="22" height="10" rx="3" fill="#f7f7e8" stroke="#000000" stroke-width="2.5"/>
+  <!-- Eye sockets & sunglasses -->
+  <circle cx="53" cy="31" r="5" fill="#111111"/>
+  <circle cx="67" cy="31" r="5" fill="#111111"/>
+  <circle cx="53" cy="31" r="2" fill="#00ffff"/>
+  <circle cx="67" cy="31" r="2" fill="#ff00ff"/>
+  <!-- Nose & teeth -->
+  <polygon points="60,35 57,41 63,41" fill="#111111"/>
+  <line x1="53" y1="45" x2="53" y2="51" stroke="#000000" stroke-width="2"/>
+  <line x1="58" y1="45" x2="58" y2="51" stroke="#000000" stroke-width="2"/>
+  <line x1="63" y1="45" x2="63" y2="51" stroke="#000000" stroke-width="2"/>
+  <line x1="67" y1="45" x2="67" y2="51" stroke="#000000" stroke-width="2"/>
+  <!-- Spine & Ribcage -->
+  <line x1="60" y1="52" x2="60" y2="96" stroke="#f7f7e8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="60" y1="52" x2="60" y2="96" stroke="#000000" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M42 62 Q60 57 78 62" fill="none" stroke="#f7f7e8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M44 71 Q60 66 76 71" fill="none" stroke="#f7f7e8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M47 80 Q60 76 73 80" fill="none" stroke="#f7f7e8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Pelvis -->
+  <path d="M45 94 Q60 105 75 94 L70 103 L50 103 Z" fill="#f7f7e8" stroke="#000000" stroke-width="2.5"/>
+  <!-- Left Arm (raised high dancing) -->
+  <polyline points="42,61 24,47 16,28" fill="none" stroke="#f7f7e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="27" r="4" fill="#ffff00" stroke="#000000" stroke-width="2"/>
+  <!-- Right Arm (pointing out) -->
+  <polyline points="78,61 95,72 106,56" fill="none" stroke="#f7f7e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="106" cy="55" r="4" fill="#00ffff" stroke="#000000" stroke-width="2"/>
+  <!-- Left Leg (kicking out) -->
+  <polyline points="51,102 36,120 26,136" fill="none" stroke="#f7f7e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="23" cy="138" rx="6" ry="3.5" fill="#ff6600" stroke="#000000" stroke-width="2"/>
+  <!-- Right Leg (bent disco step) -->
+  <polyline points="69,102 82,118 76,137" fill="none" stroke="#f7f7e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="80" cy="139" rx="6" ry="3.5" fill="#00ff00" stroke="#000000" stroke-width="2"/>
+</svg>
