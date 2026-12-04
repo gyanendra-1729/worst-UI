@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PLAYER_SONGS } from '../data/playerSongs'
+import InfiniteVolumeOfMisery from './InfiniteVolumeOfMisery'
 import screamingCatImg from '../assets/screaming-cat.jpg'
 import vinylRecordImg from '../assets/vinyl-record.svg'
 import dancingSkeletonImg from '../assets/dancing-skeleton.svg'
@@ -82,9 +83,19 @@ function formatSeconds(total) {
   return `${mins}:${secs < 10 ? '0' : ''}${secs}`
 }
 
-function getCatSpeech({ isPlaying, effectiveVolume, searchQuery, catQuipIdx, isReversed }) {
+function getCatSpeech({
+  isPlaying,
+  effectiveVolume,
+  searchQuery,
+  catQuipIdx,
+  isReversed,
+  isKnobEscaped,
+}) {
   if (catQuipIdx > 0) {
     return SARCASTIC_CAT_QUIPS[catQuipIdx % SARCASTIC_CAT_QUIPS.length]
+  }
+  if (isKnobEscaped) {
+    return 'HAHAHA!! THE VOLUME KNOB ESCAPED!! GO CATCH IT, HUMAN!!'
   }
   if (searchQuery.trim()) {
     return `SEARCHING FOR "${searchQuery.toUpperCase()}"? BOLD OF YOU TO ASSUME WE HAVE STANDARDS.`
@@ -106,7 +117,9 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isReversed, setIsReversed] = useState(false)
   const [elapsed, setElapsed] = useState(0)
-  const [rawVolume, setRawVolume] = useState(70) // Reverse: 70 => 30% actual volume
+  const [volume, setVolume] = useState(0.3)
+  const [isMuted, setIsMuted] = useState(false)
+  const [isKnobEscaped, setIsKnobEscaped] = useState(false)
   const [durationsById, setDurationsById] = useState({})
   const [searchInput, setSearchInput] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
@@ -132,7 +145,7 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
 
   const currentDuration =
     durationsById[currentSong?.id] ?? currentSong?.duration ?? 180
-  const effectiveVolume = 100 - rawVolume
+  const effectiveVolume = Math.round(volume * 100)
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
@@ -181,12 +194,24 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
     [painlistIds, matchingIdSet]
   )
 
-  // Sync HTML5 audio volume with reversed slider (Left = Louder, Right = Quieter)
+  // Sync HTML5 audio volume (clamped 0..1) and emergency mute
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.volume = Math.max(0, Math.min(1, effectiveVolume / 100))
+      audioRef.current.volume = Math.max(0, Math.min(1, volume))
+      audioRef.current.muted = isMuted
     }
-  }, [effectiveVolume])
+  }, [volume, isMuted])
+
+  const handleEscapeStateChange = useCallback((escaped) => {
+    setIsKnobEscaped(escaped)
+    if (escaped) {
+      setCatQuipIdx(0)
+    }
+  }, [])
+
+  const handleVolumeStatusNotice = useCallback((msg) => {
+    setStatusMessage(msg)
+  }, [])
 
   // Sync HTML5 audio play/pause when track or playing state changes
   useEffect(() => {
@@ -360,6 +385,7 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
     searchQuery,
     catQuipIdx,
     isReversed,
+    isKnobEscaped,
   })
 
   const displayTitle = isReversed
@@ -807,12 +833,17 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
       </div>
 
       {/* Screaming Cat Wearing Headphones in Corner with Sarcastic Speech Bubbles */}
-      <aside className="mp-cat-corner" aria-label="Screaming DJ Cat commentary">
+      <aside
+        className={`mp-cat-corner ${isKnobEscaped ? 'mp-cat-corner--celebrating' : ''}`}
+        aria-label="Screaming DJ Cat commentary"
+      >
         <div className="mp-cat-bubble-main" aria-live="polite">
           {catMainSpeech}
         </div>
         <div className="mp-cat-bubble-mini">
-          CLICK ME FOR MORE JUDGEMENT
+          {isKnobEscaped
+            ? '🎉 KNOB ESCAPED! VICTORY! 🎉'
+            : 'CLICK ME FOR MORE JUDGEMENT'}
         </div>
         <button
           type="button"
@@ -825,7 +856,9 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
             alt="Screaming cat wearing neon headphones"
             className="mp-cat-corner-img"
           />
-          <span className="mp-cat-corner-tag">DJ SCREAMING CAT</span>
+          <span className="mp-cat-corner-tag">
+            {isKnobEscaped ? '🥳 PARTY CAT 🥳' : 'DJ SCREAMING CAT'}
+          </span>
         </button>
       </aside>
 
@@ -911,23 +944,23 @@ export function MusicPlayer({ user, onLogout, onBackHome }) {
           </div>
         </div>
 
-        {/* Reverse Volume Control (Right = Quieter, Left = Louder) */}
-        <div className="mp-bp-volume">
-          <label htmlFor="mp-bp-rev-vol">
-            🔊 REV VOL: <strong>{effectiveVolume}%</strong>
-          </label>
-          <input
-            id="mp-bp-rev-vol"
-            type="range"
-            min="0"
-            max="100"
-            value={rawVolume}
-            onChange={(e) => setRawVolume(Number(e.target.value))}
-            aria-label="Reversed volume slider (left is louder, right is quieter)"
-            className="mp-bp-vol-slider"
-          />
-          <small>← LOUDER | QUIETER →</small>
-        </div>
+        {/* THE INFINITE VOLUME OF MISERY */}
+        <InfiniteVolumeOfMisery
+          volume={volume}
+          isMuted={isMuted}
+          onVolumeChange={setVolume}
+          onToggleMute={() => {
+            const nextMuted = !isMuted
+            setIsMuted(nextMuted)
+            setStatusMessage(
+              nextMuted
+                ? 'EMERGENCY MUTE ACTIVATED! Silence achieved.'
+                : 'Emergency Mute disengaged. Brace your ears.'
+            )
+          }}
+          onEscapeStateChange={handleEscapeStateChange}
+          onStatusNotice={handleVolumeStatusNotice}
+        />
       </footer>
     </div>
   )
