@@ -1,9 +1,12 @@
 const TOKEN_STORAGE_KEY = 'spotifail_auth_token'
+const DEFAULT_PROD_API_URL = 'https://worst-ui.onrender.com'
 
 function getApiBaseUrl() {
   const raw = import.meta.env.VITE_API_URL
-  if (typeof raw !== 'string') return ''
-  return raw.trim().replace(/\/+$/, '')
+  if (typeof raw === 'string' && raw.trim()) {
+    return raw.trim().replace(/\/+$/, '')
+  }
+  return import.meta.env.PROD ? DEFAULT_PROD_API_URL : ''
 }
 
 export function getStoredToken() {
