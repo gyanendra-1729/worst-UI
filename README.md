@@ -1,5 +1,7 @@
 # worst-UI
 
+🎥 **[Watch Demo Video](https://drive.google.com/file/d/1GeOugkTjwQaIN9jZISTEyvffjF97mrO6/view?usp=sharing)**
+
 Spotifail™ — a satirical "worst UI" authentication and music player web app with a React + Vite frontend and an Express + SQLite backend.
 
 ## Project Structure
